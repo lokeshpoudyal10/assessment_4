@@ -3,7 +3,7 @@ from pydantic import BaseModel
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-app = FastAPI(title="NLP Chatbot API")
+chatbot_app = FastAPI(title="NLP Chatbot API")
 
 FAQ_DATA = {
     "hello hi hey greetings": "Hello! How can I help you today?",
@@ -22,7 +22,7 @@ question_vectors = vectorizer.fit_transform(questions)
 class ChatRequest(BaseModel):
     message: str
 
-@app.post("/chat")
+@chatbot_app.post("/chat")
 def chat(req: ChatRequest):
     user_vec = vectorizer.transform([req.message.lower()])
     similarities = cosine_similarity(user_vec, question_vectors).flatten()
